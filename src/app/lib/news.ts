@@ -140,13 +140,11 @@ export function updateNews(id: string, patch: Partial<NewsInput>): void {
 }
 
 export function setNewsStudied(id: string, studied: boolean): void {
-  const item = state.find((entry) => entry.id === id)
   persist(
-    state.map((entry) =>
-      entry.id === id ? { ...entry, studied, studiedAt: studied ? Date.now() : undefined } : entry,
+    state.map((item) =>
+      item.id === id ? { ...item, studied, studiedAt: studied ? Date.now() : undefined } : item,
     ),
   )
-  void item
 }
 
 export function deleteNews(id: string): void {
