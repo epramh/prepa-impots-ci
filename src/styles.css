@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-bg: #f4f6f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #edf1f2;
+  --color-raised: #e2e8e9;
+  --color-line: #e1e8e9;
+  --color-line-strong: #cdd9da;
+  --color-fg: #10201f;
+  --color-muted: #526a67;
+  --color-faint: #849996;
+  --color-accent: #0f766e;
+  --color-accent-soft: #dff1ee;
+  --color-accent-deep: #0b5d57;
+  --color-success: #1f8a5b;
+  --color-success-soft: #e1f4ea;
+  --color-warning: #a8620a;
+  --color-warning-soft: #fbf0dc;
+  --color-danger: #c9432f;
+  --color-danger-soft: #fbe8e5;
+  --color-info: #2563a6;
+  --color-info-soft: #e6f0fb;
+
+  --radius-control: 14px;
+  --radius-card: 22px;
+  --radius-dialog: 24px;
+  --radius-tile: 12px;
+
+  --shadow-card: 0 1px 2px rgb(16 32 31 / 0.04), 0 0 0 1px rgb(16 32 31 / 0.04);
+  --shadow-pop: 0 0 0 1px rgb(16 32 31 / 0.06), 0 12px 40px -12px rgb(16 32 31 / 0.25);
+  --shadow-dialog: 0 0 0 1px rgb(16 32 31 / 0.06), 0 30px 80px -20px rgb(16 32 31 / 0.35);
+  --shadow-float: 0 20px 60px -28px rgb(15 118 110 / 0.4), 0 0 0 1px rgb(16 32 31 / 0.04);
+}
+
+html.dark {
+  --color-bg: #0c1312;
+  --color-surface: #131d1c;
+  --color-surface-2: #1a2725;
+  --color-raised: #223230;
+  --color-line: #1e2d2b;
+  --color-line-strong: #2c3f3c;
+  --color-fg: #e8f1ef;
+  --color-muted: #9db2ae;
+  --color-faint: #6f8783;
+  --color-accent: #109085;
+  --color-accent-soft: #10312d;
+  --color-accent-deep: #0d7a71;
+  --color-success: #3db483;
+  --color-success-soft: #122e23;
+  --color-warning: #dda04a;
+  --color-warning-soft: #33260f;
+  --color-danger: #e06a57;
+  --color-danger-soft: #351913;
+  --color-info: #68a5e6;
+  --color-info-soft: #13263d;
+
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.05);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.07), 0 12px 40px -12px rgb(0 0 0 / 0.6);
+  --shadow-dialog: 0 0 0 1px rgb(255 255 255 / 0.07), 0 30px 80px -20px rgb(0 0 0 / 0.7);
+  --shadow-float: 0 20px 60px -28px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-bg);
+    color-scheme: light;
+    overscroll-behavior-y: none;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    letter-spacing: -0.008em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
